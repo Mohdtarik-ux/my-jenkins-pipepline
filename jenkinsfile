@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+    
+    stages {
+        stage('Build') {
+            steps {
+                sh 'echo "App ko build kar raha hoon..."'
+                sh 'docker build -t my-app:latest .'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh 'echo "App ko deploy kar raha hoon..."'
+                sh 'docker run -d -p 8080:80 my-app:latest'
+            }
+        }
+    }
+}
